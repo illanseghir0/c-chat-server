@@ -1,0 +1,11 @@
+name: Build and test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build with -Wall -Werror, then run a scripted chat session and check the results
+        run: ./demo.sh
